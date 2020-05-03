@@ -1,0 +1,1 @@
+Describes how to configure a `ModuleWaterfallFX` entry
