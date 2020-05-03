@@ -1,0 +1,1 @@
+Describes how to configure Effect Modifiers of ModuleWaterfallFX
