@@ -1,0 +1,1 @@
+Describes how to configure the `MODEL` block of ModuleWaterfallFX
