@@ -10,7 +10,7 @@ EFFECTTEMPLATE
 }
 
 ```
-To create the actual effectfor your template, you first will want to use the ingame editor to create an Effect normally. However, instead of placing the `EFFECT` block inside the `ModuleWaterfallFX` block in your engine part config file, place it inside the EFFECTTEMPLATE you just created:
+To create the actual effectfor your template, you first will want to use the ingame editor to create an Effect normally. However, instead of placing the `EFFECT` block inside the `ModuleWaterfallFX` block in your engine part config file, place it inside the `EFFECTTEMPLATE` you just created:
 ```
 EFFECTTEMPLATE
 {
@@ -32,7 +32,7 @@ EFFECTTEMPLATE
 
 # Using Templates
 
-To use a template in a config file, create a `ModuleWaterfallEffects` block as normal, with appropriate Controllers. However, instead of adding `EFFECT` nodes from the ingame editor, add `TEMPLATE` nodes, as shown below. Any number of these nodes can be added.
+To use a template in a config file, create a `ModuleWaterfallEffects` block as normal, with appropriate **Controllers**. However, instead of adding `EFFECT` nodes from the ingame editor, add `TEMPLATE` nodes, as shown below. Any number of these nodes can be added.
 
 ```
   MODULE
@@ -60,7 +60,7 @@ To use a template in a config file, create a `ModuleWaterfallEffects` block as n
     TEMPLATE
     {
       // This is the name of the template to use
-      name = ionEngineTemplate
+      templateName = ionEngineTemplate
       // This field allows you to override the parentTransform name in the EFFECTS contained in the template
       overrideParentTransform = thrustTransform
       // scale the templated effect
@@ -74,4 +74,4 @@ To use a template in a config file, create a `ModuleWaterfallEffects` block as n
 ```
 The various fields above in the example allow you to modify the position, rotation and scale of the template. In addition, it is possible to override the `parentTransform` field in the `EFFECT` block from the template. This is needed if your `EFFECT` specifies a `parentTransform` that does not exist in the config's model. 
 
-For example, you create a cool ion engine effect for one of your engines, and attach it to the `myEngineEffect` transform, a transform you created in your engine model. You create a template so you can use it elsewhere. However, you want to use it on the stock ion engine - which does not have this transform. You will have to use the `overrideParentTransform` field in the TEMPLATE block to select a transform which does exist on the stock model . 
+For example, you create a cool ion engine effect for one of your engines, and attach it to the `myEngineEffect` transform, a transform you created in your engine model. You create a template so you can use it elsewhere. However, if you want to use it on the stock ion engine - which does not have this transform, you will have to use the `overrideParentTransform` field in the `TEMPLATE` block to select a transform which does exist on the stock model . 
