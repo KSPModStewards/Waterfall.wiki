@@ -7,6 +7,8 @@
 * [Templates](https://github.com/ChrisAdderley/Waterfall/wiki/Templates)
 * [Bundled Effect Models](https://github.com/ChrisAdderley/Waterfall/wiki/DefaultModels)
 * [Bundled Shaders](https://github.com/ChrisAdderley/Waterfall/wiki/DefaultShaders)
+### **Editing Effects**
+* [Ingame Editor](https://github.com/ChrisAdderley/Waterfall/wiki/IngameEditorIntro)
 ### **Advanced**
 * [Adding Models](https://github.com/ChrisAdderley/Waterfall/wiki/Adding-Models)
 * [Adding Shaders](https://github.com/ChrisAdderley/Waterfall/wiki/Adding-Shaders)
