@@ -3,9 +3,11 @@ Adding a `ModuleWaterfallFX` node starts the process of creating an effect. Ther
   MODULE
   {
     name = ModuleWaterfallFX
-    // This is a custom name and should be unique in the config
+    // This is a custom name and should be unique in the config. 
+    // It will also be used for UI display
     moduleID = ionFX
-    // This links the effects to a given ModuleEngines. If not found or not specified, it will use the first one it finds
+    // This links the effects to a given ModuleEngines. 
+    // If not found or not specified, it will use the first one it finds
     engineID = basicEngine
 
     // List out all controllers we want available
