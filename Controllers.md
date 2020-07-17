@@ -1,4 +1,4 @@
-Controllers define the way your effects interact with the game, for example by changing with engine throttle or atmospheric effects. When configuring your effect, you can add controllers by adding CONTROLLER nodes, like this.
+Controllers define the way your effects interact with the game, for example by changing with engine throttle or atmospheric effects. When configuring your effect, you can add **Controllers** by adding `CONTROLLER` nodes, which look like this.
 ```
 CONTROLLER
 {
@@ -9,7 +9,7 @@ CONTROLLER
 }
 ```
 These variables work as follows:
-* **Name**: The name variable lets you give the controller a name. This will allow Effect Modifiers to link to a controller, so make sure it is something you like
+* **Name**: The name variable lets you give the controller a name. This will allow **Effect Modifiers** to link to a controller, so make sure it is something you like writing and not too long.
 * **linkedTo**: The ingame field that controls how it behaves. Valid values are currently `throttle`, `atmosphere_density`, `random`, `custom`
 
 When configuring your effect module, it is usually enough to have a throttle controller and an atmospheric depth controller. However, you can add other controllers, each type is detailed below
