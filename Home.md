@@ -1,1 +1,1 @@
-Welcome to the Waterfall wiki!
+Welcome to the Waterfall wiki! The pages in this section go over how someone who wants to use Waterfall to build exciting engine effects can get started. I recommend checking out Concepts first, then diving into the Configuration sections while looking at some of the provided examples. 
