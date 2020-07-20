@@ -48,6 +48,20 @@ CONTROLLER
   range = -1,1
 }
 ```
+# RCSController
+This controller links the effects to RCS thrust. It has a value of `linkedTo` of `rcs`.
+
+**IMPORTANT**: When linking to RCS, it is essential that the number and order of effect transforms specified in the effect match the ones the RCS uses to generate thrust. 
+
+```
+CONTROLLER
+{
+  // The name of the controller, which should be unique
+  name = rcs
+  // The ingame variable to link to. Only a few values are possible
+  linkedTo = rcs
+}
+```
 # Custom Controller
 This controller is a blank slate that can be operated on by other modules to drive effects. It has a value of `linkedTo` of `custom`.
 ```
