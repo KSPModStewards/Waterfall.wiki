@@ -24,6 +24,7 @@ Reddish kerolox, suitable for generic upper stage engine
 Red/white kerolox, suitable for low thrust upper stage engine
 ### waterfall-ntr-lh2-1
 LH2-based nuclear rocket engine
+![](https://imgur.com/NZJvWE0)
 ### waterfall-ion-xenon-1
 Xenon Gridded Thruster engine
 ### waterfall-rcs-jet-1
