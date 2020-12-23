@@ -1,7 +1,7 @@
 ### **Basics**
 * [Concept](https://github.com/ChrisAdderley/Waterfall/wiki/Concepts)
 ### **Configuration**
-* [Introduction](https://github.com/ChrisAdderley/Waterfall/wiki/ModuleWaterfallFX)
+* [Getting Started](https://github.com/ChrisAdderley/Waterfall/wiki/ModuleWaterfallFX)
 * [Controller Configuration](https://github.com/ChrisAdderley/Waterfall/wiki/Controllers)
 * [Effect Configuration](https://github.com/ChrisAdderley/Waterfall/wiki/Effects)
 * [Templates](https://github.com/ChrisAdderley/Waterfall/wiki/Templates)
