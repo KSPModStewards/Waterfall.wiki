@@ -1,4 +1,4 @@
-This page describes the effect templates that are included with the base Waterfall distribution.
+The base Waterfall distribution contains a set of default templates you can use to apply to your engines. This page describes them.
 
 ### waterfall-hydrolox-lower-1
 Lower stage hydrolox engine 
