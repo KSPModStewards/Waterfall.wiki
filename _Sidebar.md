@@ -7,8 +7,10 @@
 * [Templates](https://github.com/ChrisAdderley/Waterfall/wiki/Templates)
 * [Bundled Effect Models](https://github.com/ChrisAdderley/Waterfall/wiki/DefaultModels)
 * [Bundled Shaders](https://github.com/ChrisAdderley/Waterfall/wiki/DefaultShaders)
-### **Editing Effects**
+### **Creating Effects**
 * [Ingame Editor](https://github.com/ChrisAdderley/Waterfall/wiki/IngameEditorIntro)
+* [Skinned Mesh Workflow](https://github.com/ChrisAdderley/Waterfall/wiki/SkinnedMeshWorkflow)
+* [Shader Workflow](https://github.com/ChrisAdderley/Waterfall/wiki/SkinnedMeshWorkflow)
 ### **Advanced**
 * [Adding Models](https://github.com/ChrisAdderley/Waterfall/wiki/Adding-Models)
 * [Adding Shaders](https://github.com/ChrisAdderley/Waterfall/wiki/Adding-Shaders)
