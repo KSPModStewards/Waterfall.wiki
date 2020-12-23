@@ -1,6 +1,8 @@
-Effects drive actual... effects. They consist of a **Model **with a **Material **and **Texture**, and a set of **Effect Modifiers**. You can have any number of effects on a model
+Effects drive actual... effects. They consist of a **Effect Model** with a **Material** and **Texture**, and a set of **Effect Modifiers**. You can have any number of effects on a model
 
-There are a large number of config values to set up for an effect but most of these are generated through the ingame editor. You can skip this entire page unless you want to know more about the config structure.
+There are a large number of config values to set up for an effect but most of these are generated through the [Ingame Editor](https://github.com/post-kerbin-mining-corporation/Waterfall/wiki/Ingame-Editor). You can skip this entire page unless you want to know more about the config structure.
+
+
 
 Let's instead look at the structure of an EFFECTS block. 
 ```
