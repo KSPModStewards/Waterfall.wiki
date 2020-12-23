@@ -2,7 +2,9 @@ This page goes over the steps you need to create a new Waterfall effect
 
 ## 1. Enable the ingame editor
 
-## 2. Add the Module to your part.
+Go to the `GameData/Waterfall/WaterfallSettings.cfg` file and look for `ShowEffectEditor = false`. Change this to `ShowEffectEditor = true`.
+
+## 2. Add the Module to your part
 
 Adding a `ModuleWaterfallFX` node starts the process of creating an effect. There is typically a one to one relationship between nodes and engines - you require one node per engine module on the part. The example below shows the minimum you need to get started, which is the module with a few fields. 
 ```
@@ -27,7 +29,9 @@ Once you have set up the basic module, you will need to add **Controllers**, det
 
 Once the basic configuration is completed, you can start adding `EFFECT` nodes, which actually create and animate effects. This is detailed in [Effects](https://github.com/ChrisAdderley/Waterfall/wiki/Effects) for more detail.
 
-Typically you will generated effects using the ingame editor, but you can write them if you're a masochist. 
+Typically you will generate effects using the ingame editor and copy them into the file, but you can write them if you're a masochist. 
+
+Here's what a completed config might look like. 
 ```
   MODULE
   {
