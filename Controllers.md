@@ -68,13 +68,14 @@ CONTROLLER
   // distribution parameters
   range = -1,1
 }
+```
 ### Perlin
 
-Perminnoise generates scrolling predictable values between two numbers. It is specified by a `noiseType` of `perlin`. It has additional parameters:
+Perlin noise generates scrolling predictable values between two numbers. It is specified by a `noiseType` of `perlin`. It has additional parameters:
 
-*`seed`, which is a field used to specify the noise starting point
-*`speed`, which is a field used to specify the rate at which values change
-*`scale`, which is a field used to specify the amplitude of the noise
+* `seed`, which is a field used to specify the noise starting point
+* `speed`, which is a field used to specify the rate at which values change
+* `scale`, which is a field used to specify the amplitude of the noise
 
 ```
 CONTROLLER
@@ -129,7 +130,7 @@ CONTROLLER
   // The ingame variable to link to. Only a few values are possible
   linkedTo = mach
 }
-
+```
 ## Engine Event Controller
 This controller is designed to allow effects to be controlled by specific engine events, like startup, shutdown It has a value of `linkedTo` of `engineEvent`.
 
