@@ -1,1 +1,32 @@
 This page describes the shaders that are bundled with the mod. 
+
+# Waterfall/Additive
+
+### Parameters
+* `param`: param
+# Waterfall/Additive Directional
+
+### Parameters
+* `param`: param
+# Waterfall/Alpha Directional
+
+### Parameters
+* `param`: param
+
+# Waterfall/Additive (Dynamic)
+This is an additive shader to use with the Shader workflow. It should only be used with the `fx-cylinder` model
+
+### Parameters
+* `param`: param
+
+# Waterfall/Billboard (Additive)
+This is a basic billboard additive shader, which causes the object to face the camera. It should be used with the `fx-billboard-generic-1` model.
+
+### Parameters
+* `param`: param
+
+# Waterfall/Billboard (Additive Directional)
+This is a enhanced billboard additive shader, which causes the object to face the camera. It should be used with the  `fx-billboard-generic-1` model. It has the ability to be attenuated by camera view direction
+
+### Parameters
+* `param`: param
