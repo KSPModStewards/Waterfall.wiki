@@ -23,11 +23,14 @@ All the fields listed above are **mandatory**. Without them the effects will not
 
 ## 3. Add Controllers
 
-Once you have set up the basic module, you will need to add **Controllers**, detailed [here](https://github.com/ChrisAdderley/Waterfall/wiki/Controllers). 
+Once you have set up the basic module, you will need to add **Controllers**, which provide inputs to control the effects. This is detailed in [Controllers](https://github.com/ChrisAdderley/Waterfall/wiki/Controllers). 
+
+You can create controllers using the ingame editor and copy them into the file, but you can also write them - they aren't that complicated. 
+
 
 ## 4. Add Effects
 
-Once the basic configuration is completed, you can start adding `EFFECT` nodes, which actually create and animate effects. This is detailed in [Effects](https://github.com/ChrisAdderley/Waterfall/wiki/Effects) for more detail.
+Once the basic configuration is completed, you can start adding `EFFECT` nodes, which actually create and animate effects. This is detailed in [Effects](https://github.com/ChrisAdderley/Waterfall/wiki/Effects).
 
 Typically you will generate effects using the ingame editor and copy them into the file, but you can write them if you're a masochist. 
 
