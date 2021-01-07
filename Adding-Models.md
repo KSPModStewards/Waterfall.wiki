@@ -1,10 +1,24 @@
 Adding new effect models is quite simple. 
 
-# Create Model
+## Create Model
 Author your model in your 3D software of choice.
 
-# Export to KSP
-Export the model to KSP by going though Unity via PartTools, or by using the community developed exporter for Blender. Place it in GameData where it's easy to reference, I like `GameData/MyModName/FX`
+## Export to KSP
+Export the model to KSP by going though Unity via PartTools, or by using the community developed exporter for Blender. Place it in GameData where it's easy to reference, I like `GameData/MyModName/FX` as a path
 
-# Use the Model
+## Use the Model
 Use the model in an effect by specifying the `path` when authoring an `EFFECT`'s `MODEL` block appropriately. 
+
+## (Optional) Make the model available for use in the UI
+
+Create an empty configuration file anywhere in GameData, say `GameData/MyModName/WaterfallModels.cfg`. 
+
+Add entries for each model you want to use in the UI. `path` is the GameData relative path of your model. `description` is the UI name of the model.
+
+```
+WATERFALL_MODEL
+{
+  path = Waterfall/FX/fx-billboard-generic-1
+  description = fx-billboard-generic-1
+}
+```
