@@ -58,9 +58,11 @@ EFFECTTEMPLATE
 }
 
 ```
-To create the actual effect for your template, you first will want to use the ingame editor to create an Effect normally. However, instead of copying the EFFECTS into the node, you can use the Template Export button to export the template. Before you do this, fill in the template name form so the template will accurately generate. 
+To create the actual effect for your template, you first will want to use the ingame editor to create an Effect normally. However, instead of copying the EFFECTS into the node, you can use the **Template Export** button to export the template. Before you do this, fill in the template name form so the template will accurately generate. 
 
-Clicking Template Export will copy the entire EFFECTTEMPLATE to the clipboard so you have paste it directly into the config file. It should look like this:
+
+
+Clicking **Template Export** will copy the entire `EFFECTTEMPLATE` to the clipboard so you have paste it directly into the config file. It should look like this:
 ```
 EFFECTTEMPLATE
 {
