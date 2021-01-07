@@ -1,14 +1,17 @@
 This page describes the shaders that are bundled with the mod. 
 
 # Waterfall/Additive
+This is a basic additive shader to use with the Skinned Mesh workflow. 
 
 ### Parameters
 * `param`: param
 # Waterfall/Additive Directional
+This is an additive shader with directional compensation to use with the Skinned Mesh workflow. 
 
 ### Parameters
 * `param`: param
 # Waterfall/Alpha Directional
+This is an alpha shader with directional compensation to use with the Skinned Mesh workflow. 
 
 ### Parameters
 * `param`: param
