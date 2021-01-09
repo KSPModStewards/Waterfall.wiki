@@ -6,7 +6,9 @@ Go to the `GameData/Waterfall/WaterfallSettings.cfg` file and look for `ShowEffe
 
 ## 2. Add the Module to your part
 
-Adding a `ModuleWaterfallFX` node starts the process of creating an effect. There is typically a one to one relationship between nodes and engines - you require one node per engine module on the part. The example below shows the minimum you need to get started, which is the module with a few fields. 
+Adding a `ModuleWaterfallFX` module to a part starts the process of creating an effect. Without this the ingame editor will not show up. You'll need to add the module to the engine you want to work with. You can do this either by directly including it in the part config file, or by using a ModuleManager patch. This is not covered in this guide. 
+
+There is typically a one to one relationship between nodes and engines - you require one node per engine module on the part. The example below shows the minimum you need to get started, which is the module with a few fields. 
 ```
   MODULE
   {
