@@ -11,6 +11,7 @@ Everything in Waterfall is based around the concept of **Effects**. An **Effect*
 * **Material Color Modifier**: change a color on a material in response to an input
 * **Material Parameter Modifier**: change a value on a material in response to an input
 * **Scale Modifier**: change the scale of an object in response to an input
+* **Light Color Modifier**: change the color of a light in response to an input
 
 ## Effect Models
 As discussed, an **Effect Model** is acted upon by **Modifiers** as part of an Effect. Typically an **Effect Model** is exported in Unity just like a standard part model, and contains some meshes. Waterfall ships several example **Effect Models** for effect developers to use, but it's easy to add and reference your own. 
