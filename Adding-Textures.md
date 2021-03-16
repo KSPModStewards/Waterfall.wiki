@@ -13,12 +13,13 @@ Use the texture in an effect by specifying the `path` when authoring the `TEXTUR
 
 Create an empty configuration file anywhere in GameData, say `GameData/MyModName/WaterfallTextures.cfg`. 
 
-Add entries for each texture you want to use in the UI. `path` is the GameData relative path of your textyre. `description` is the UI name of the texture.
+Add entries for each texture you want to use in the UI. `path` is the GameData relative path of your texture . `name` is the UI name of the texture , `description` is a short bit of text to show.
 
 ```
 WATERFALL_TEXTURE
 {
-  path = Waterfall/FX/fx_flarelens02
-  description = fx_flarelens02
+  name = Cloud Noise
+  path = Waterfall/FX/fx-noise-4
+  description = fx-noise-4
 }
 ```
