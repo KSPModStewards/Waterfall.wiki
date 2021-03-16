@@ -13,3 +13,19 @@ Put the bundle in `GameData\Waterfall\Shaders\`. It will be loaded up when KSP s
 
 # Use The Shader
 Use the shader in an effect by specifying the name you gave it when authoring the `MATERIAL` block of a `MODEL` node appropriately. 
+
+
+## (Optional) Make the Shader available for use in the UI
+
+Create an empty configuration file anywhere in GameData, say `GameData/MyModName/WaterfallShaders.cfg`. 
+
+Add entries for each shader you want to use in the UI. `name` is the name of the shader as defined in the shader code, `description` is a short bit of text to show. `workflow` is which workflow you should use it with, values are `Dynamic`, `Deforming`, `Billboards`.
+
+```
+WATERFALL_TEXTURE
+{
+  name = Cloud Noise
+  path = Waterfall/FX/fx-noise-4
+  description = fx-noise-4
+}
+```
