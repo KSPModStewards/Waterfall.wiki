@@ -13,12 +13,14 @@ Use the model in an effect by specifying the `path` when authoring an `EFFECT`'s
 
 Create an empty configuration file anywhere in GameData, say `GameData/MyModName/WaterfallModels.cfg`. 
 
-Add entries for each model you want to use in the UI. `path` is the GameData relative path of your model. `description` is the UI name of the model.
+Add entries for each model you want to use in the UI. `path` is the GameData relative path of your model. `name` is the UI name of the model, `description` is a short bit of text to show.
 
 ```
 WATERFALL_MODEL
 {
-  path = Waterfall/FX/fx-billboard-generic-1
-  description = fx-billboard-generic-1
+  name = Simple
+  workflow = Deforming
+  path = Waterfall/FX/fx-simple-plume-1
+  description = Simple deforming plume with 3 bones
 }
 ```
