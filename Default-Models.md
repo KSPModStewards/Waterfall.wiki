@@ -6,7 +6,12 @@ These models don't really care what workflow you are working in.
 [image to be added]
 
 A basic plane, meant to be used with the `Waterfall/Billboard (Additive)` shader. 
+# Shader Workflow
+These models deform purely on shader parameters with Effect Modifiers, so can be very quick to set up, but aren't as flexible as the Skinned Meshes
+## fx-cylinder
+[image to be added]
 
+It's a cylinder.
 # Skinned Mesh Workflow
 These models deform as you manipulate objects (bones) with Effect Modifiers. They are very powerful but take more work to set up.
 ## fx-simple-plume-1
@@ -27,9 +32,3 @@ A simple mesh for ion engines with no bones
 [image to be added]
 
 A simple shock plume, with a conical mesh and 3 control bones, one at the top, one at the middle and one at the end of the plume
-# Shader Workflow
-These models deform purely on shader parameters with Effect Modifiers, so can be very quick to set up, but aren't as flexible as the Skinned Meshes
-## fx-cylinder
-[image to be added]
-
-It's a cylinder.
