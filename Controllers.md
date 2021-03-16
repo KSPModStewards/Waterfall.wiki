@@ -29,7 +29,12 @@ These variables work as follows:
 When configuring your effect module, it is usually enough to have a throttle controller and an atmospheric depth controller. However, you can add other controllers, each type is detailed below
 
 ## Throttle Controller
-A throttle controller links to the engine throttle. It has no special parameters beyond a value of `linkedTo` of `throttle`
+A throttle controller links to the engine throttle. It has a value of `linkedTo` of `throttle` and the following paramaters
+
+* `engineID `, which is a field used to link the controller to a specific instance of ModuleEngines on a part. 
+* `responseRateUp `, which is a field used to control the response rate as the engine spools up
+* `responseRateDown `, which is a field used to control the response rate as the engines spools down
+
 ```
 CONTROLLER
 {
@@ -37,7 +42,14 @@ CONTROLLER
   name = throttle
   // The ingame variable to link to. Only a few values are possible
   linkedTo = throttle
+  // The ModuleEngines engineID to follow
+  engineID = none
+  // The response rate as the engine spools up
+  responseRateUp = 1
+  // The response rate as the engines spools down
+  responseRateDown = 1
 }
+
 ```
 ## Atmosphere Depth Controller
 This controller links to the atmospheric depth. It has no special parameters beyond a value of `linkedTo` of `atmosphere_depth`
@@ -75,7 +87,8 @@ Perlin noise generates scrolling predictable values between two numbers. It is s
 
 * `seed`, which is a field used to specify the noise starting point
 * `speed`, which is a field used to specify the rate at which values change
-* `scale`, which is a field used to specify the amplitude of the noise
+* `minimum`, which is a field used to specify the minimum value of the noise
+* `scale`, which is a field used to specify the maximum value of the noise
 
 ```
 CONTROLLER
@@ -87,6 +100,7 @@ CONTROLLER
   // The noise distribution type
   noiseType = perlin
   // distribution parameters
+  minimum = 0
   scale = 1
   speed = 2
   seed = 0
@@ -94,6 +108,8 @@ CONTROLLER
 ```
 ## RCSController
 This controller links the effects to RCS thrust. It has a value of `linkedTo` of `rcs`.
+
+* `thrusterTransformName`, the name of the thruster transforms in the ModuleRCSFX you want to control
 
 **IMPORTANT**: When linking to RCS, it is essential that the number and order of effect transforms specified in the effect match the ones the RCS uses to generate thrust. 
 
@@ -104,6 +120,7 @@ CONTROLLER
   name = rcs
   // The ingame variable to link to. Only a few values are possible
   linkedTo = rcs
+  thrusterTransformName = thruster
 }
 ```
 ## GimbalController
