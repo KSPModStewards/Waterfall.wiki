@@ -51,6 +51,24 @@ CONTROLLER
 }
 
 ```
+
+## Thrust Controller
+A thrust controller links to the engine normalized thrust. It has a value of `linkedTo` of `thrust` and the following parameters
+
+* `engineID `, which is a field used to link the controller to a specific instance of ModuleEngines on a part. 
+
+```
+CONTROLLER
+{
+  // The name of the controller, which should be unique
+  name = thrust
+  // The ingame variable to link to. Only a few values are possible
+  linkedTo = thrust
+  // The ModuleEngines engineID to follow
+  engineID = none
+}
+
+```
 ## Atmosphere Depth Controller
 This controller links to the atmospheric depth. It has no special parameters beyond a value of `linkedTo` of `atmosphere_depth`
 ```
