@@ -1,4 +1,4 @@
-Controllers define the way your effects interact with the game, for example by changing with engine throttle or atmospheric effects. 
+Controllers collect data from the game, and provide those values to effects.  For example, the ThrottleController gets the engine's throttle value so that it can be wired up to drive modifiers that change properties of the plume effect.  The output of a controller is generally a single floating point value, but the RCSController provides a list of values.
 
 # Controller Creation
 
@@ -9,6 +9,24 @@ There are two ways to create and edit **Controllers**.
 You can add **Controllers** by adding them in the ingame Editor UI. See the [UI Page](https://github.com/post-kerbin-mining-corporation/Waterfall/wiki/IngameEditorIntro) for more details.
 
 ### In Config
+
+Add a node with the type of the controller inside the `ModuleWaterFallFX` `MODULE` node:
+
+```
+MODULE
+{
+    name = ModuleWaterFallFX
+
+    THROTTLECONTROLLER
+    {
+        // The name of the controller, which should be unique
+        name = throttle
+    }
+}
+```
+
+<details>
+<summary>Legacy Method</summary>
 
 You can add **Controllers** by adding `CONTROLLER` nodes in the body of the `ModuleWaterfallEffect` config, which look like this:
 ```
@@ -22,26 +40,29 @@ CONTROLLER
 ```
 These variables work as follows:
 * **Name**: The name variable lets you give the controller a name. This will allow **Effect Modifiers** to link to a controller, so make sure it is something you like writing and not too long.
-* **linkedTo**: The ingame field that controls how it behaves. Valid values are currently `throttle`, `atmosphere_density`, `random`, `custom`
+* **linkedTo**: The ingame field that controls how it behaves. Valid values are currently `throttle`, `atmosphere_density`, `random`, `custom`, `gimbal`, `light`, `mach`, `rcs`, `engineEvent`, `thrust`, `velocity`
+
+</details>
 
 # Controller Types
 
-When configuring your effect module, it is usually enough to have a throttle controller and an atmospheric depth controller. However, you can add other controllers, each type is detailed below
+When configuring your effect module, it is usually enough to have a throttle or thrust controller and an atmospheric density controller. However, you can add other controllers, each type is detailed below:
+
+## Response Rate
+
+Many controllers have `responseRateUp` and `responseRateDown` fields.  These smooth out the raw value from the game, causing the controller's output to interpolate towards the input value over time.  These are in units per second.  For example, if a controller's input value goes from 0 to 1 in a single frame and the `responseRateUp` is 0.2, then the controller's output value will smoothly increase over 5 seconds.
 
 ## Throttle Controller
-A throttle controller links to the engine throttle. It has a value of `linkedTo` of `throttle` and the following paramaters
+A throttle controller links to the engine throttle.
 
-* `engineID `, which is a field used to link the controller to a specific instance of ModuleEngines on a part. 
-* `responseRateUp `, which is a field used to control the response rate as the engine spools up
-* `responseRateDown `, which is a field used to control the response rate as the engines spools down
+* `engineID `, which is a field used to link the controller to a specific instance of ModuleEngines on a part.  Not necessary if there's only one.
+* `responseRateUp `, Default 100.
+* `responseRateDown `, Default 100.
 
 ```
-CONTROLLER
+THROTTLECONTROLLER
 {
-  // The name of the controller, which should be unique
   name = throttle
-  // The ingame variable to link to. Only a few values are possible
-  linkedTo = throttle
   // The ModuleEngines engineID to follow
   engineID = none
   // The response rate as the engine spools up
@@ -53,46 +74,41 @@ CONTROLLER
 ```
 
 ## Thrust Controller
-A thrust controller links to the engine normalized thrust. It has a value of `linkedTo` of `thrust` and the following parameters
+A thrust controller links to the engine normalized thrust.  The output is a value between 0 and 1 that indicates the fraction of maximum possible thrust in the current situation.
 
-* `engineID `, which is a field used to link the controller to a specific instance of ModuleEngines on a part. 
+* `engineID `, which is a field used to link the controller to a specific instance of ModuleEngines on a part. Not necessary if there's only one
 
 ```
-CONTROLLER
+THRUSTCONTROLLER
 {
   // The name of the controller, which should be unique
   name = thrust
-  // The ingame variable to link to. Only a few values are possible
-  linkedTo = thrust
   // The ModuleEngines engineID to follow
   engineID = none
 }
+```
 
+## Atmosphere Density Controller
+This controller links to the atmospheric depth, which is the current density raised to the power of `Settings.AmosphereDensityExponent` (0.5128 by default).
 ```
-## Atmosphere Depth Controller
-This controller links to the atmospheric depth. It has no special parameters beyond a value of `linkedTo` of `atmosphere_depth`
-```
-CONTROLLER
+ATMOSPHEREDENSITYCONTROLLER
 {
   // The name of the controller, which should be unique
   name = atmosphereDepth
-  // The ingame variable to link to. Only a few values are possible
-  linkedTo = atmosphere_depth
 }
 ```
+
 ## Randomness Controller
-This controller creates randomness that can be used in effects. It has a value of `linkedTo` of `random`. It can be configured with different random distributions, these can be **Uniform** or **Perlin**.
+This controller creates randomness that can be used in effects. It can be configured with different random distributions, these can be **Uniform** or **Perlin**.
 
 ### Uniform
 
 Uniform noise generates random values between two numbers. It is specified by a `noiseType` of `random`. It has an additional parameter of `range`, which is a field used to specify the minimum and maximum of the randomness generated.
 ```
-CONTROLLER
+RANDOMNESSCONTROLLER
 {
   // The name of the controller, which should be unique
   name = random
-  // The ingame variable to link to. Only a few values are possible
-  linkedTo = random
   // The noise distribution type
   noiseType = random
   // distribution parameters
@@ -103,84 +119,82 @@ CONTROLLER
 
 Perlin noise generates scrolling predictable values between two numbers. It is specified by a `noiseType` of `perlin`. It has additional parameters:
 
-* `seed`, which is a field used to specify the noise starting point
+* `randomSeed`, boolean indicating whether a random seed should be used.  Defaults to true.
+* `seed`, which is a field used to specify the noise starting point.  Only used if `randomSeed` is false.  Multiple controllers (e.g. on multiple placements of the same part) with the same seed value will return the same output value at the same time.
 * `speed`, which is a field used to specify the rate at which values change
 * `minimum`, which is a field used to specify the minimum value of the noise
 * `scale`, which is a field used to specify the maximum value of the noise
 
 ```
-CONTROLLER
+RANDOMNESSCONTROLLER
 {
   // The name of the controller, which should be unique
   name = random
-  // The ingame variable to link to. Only a few values are possible
-  linkedTo = random
   // The noise distribution type
   noiseType = perlin
   // distribution parameters
   minimum = 0
   scale = 1
   speed = 2
-  seed = 0
 }
 ```
 ## RCSController
-This controller links the effects to RCS thrust. It has a value of `linkedTo` of `rcs`.
+This controller links the effects to RCS thrust. It provides multiple values, one for each transform matching `thrusterTransformName`.
 
 * `thrusterTransformName`, the name of the thruster transforms in the ModuleRCSFX you want to control
 
 **IMPORTANT**: When linking to RCS, it is essential that the number and order of effect transforms specified in the effect match the ones the RCS uses to generate thrust. 
 
 ```
-CONTROLLER
+RCSCONTROLLER
 {
   // The name of the controller, which should be unique
   name = rcs
-  // The ingame variable to link to. Only a few values are possible
-  linkedTo = rcs
   thrusterTransformName = thruster
 }
 ```
+
 ## GimbalController
-This controller links the effects to the engine's gimbal, outputting a value of 1 when the gimbal is fully actuated along the axis and -1 along the reverse. It has a value of `linkedTo` of `gimbal`. It requires the specification of an additional `axis` parameter.
+This controller links the effects to the engine's gimbal, outputting a value of 1 when the gimbal is fully actuated along the axis and -1 along the reverse. It requires the specification of an additional `axis` parameter.
+
+* `axis`, Must be `x`, `y`, or `z`
 
 ```
-CONTROLLER
+GIMBALCONTROLLER
 {
   // The name of the controller, which should be unique
   name = gimbal
-  // The ingame variable to link to. Only a few values are possible
-  linkedTo = gimbal
   // axis to link to
   axis = x
 }
 ```
+
 ## Mach Number Controller
-This controller links to the mach number. It has no special parameters beyond a value of `linkedTo` of `mach`
+This controller links to the mach number.
+
 ```
-CONTROLLER
+MACHCONTROLLER
 {
   // The name of the controller, which should be unique
   name = mach
-  // The ingame variable to link to. Only a few values are possible
-  linkedTo = mach
 }
 ```
-## Engine Event Controller
-This controller is designed to allow effects to be controlled by specific engine events, like startup, shutdown It has a value of `linkedTo` of `engineEvent`.
 
-Using this controller requires additional configuration depending on the event, which is specified in the `eventName` field
+## Engine Event Controller
+This controller is designed to allow effects to be controlled by specific engine events, like startup, shutdown.  The output value is the time since the event happened, mapped through a curve, up until `eventDuration` has elapsed.
+
+* `eventName`, required: specifies which event to trigger on.  Values are `flameout` or `ignition`.
+* `engineID`, optional: if there is more than one engine module, select the one with this ID.
+* `eventDuration`, specifies how long the event lasts
 
 ### Ignition Event
 
 This event plays when the engine is ignited from an off state.
 ```
-CONTROLLER
+ENGINEEVENTCONTROLLER
 {
   // The name of the controller, which should be unique
   name = ignition
-  // The ingame variable to link to. Only a few values are possible
-  linkedTo = engineEvent
   // The event
   eventName = ignition
   // The duration of the event in seconds
@@ -197,14 +211,12 @@ CONTROLLER
 
 ### Flameout Event
 
-This event plays when the engine is disabled from an on state.
+This event plays when the engine is disabled from an on state (both running out of fuel or manual shutdown).
 ```
-CONTROLLER
+ENGINEEVENTCONTROLLER
 {
   // The name of the controller, which should be unique
   name = flameout
-  // The ingame variable to link to. Only a few values are possible
-  linkedTo = engineEvent
   // The event
   eventName = flameout
   // The duration of the event in seconds
@@ -220,14 +232,122 @@ CONTROLLER
 ```
 
 
-## Custom Controller
-This controller is a blank slate that can be operated on by other modules to drive effects. It has a value of `linkedTo` of `custom`.
+## Custom Pull Controller
+This controller pulls a value from some other module on the same part.
+
+* `moduleTypeName`, the module type to pull from
+* `engineIDFieldName`, if there is more than on module of the specified type, this is the name of a field on the module to use as the identifier.
+* `engineID`, together with `engineIDFieldName`, this is used to disambiguate between multiple modules of the same type.
+* `memberName`, specifies the member of the module to pull from.  Can be a method (taking no arguments), field, or property.
+* `predicateFieldName`, Optional: specifies the name of a boolean field on the module that toggles the value on or off.  For example for `ModuleEngines` this can be set to `isOperational` so that the controller will return 0 when the engine is off, regardless of what the `memberName` value is.
+
 ```
-CONTROLLER
+CUSTOMPULLCONTROLLER
 {
   // The name of the controller, which should be unique
   name = custom1
-  // The ingame variable to link to. Only a few values are possible
-  linkedTo = custom
+  moduleTypeName = ModuleControlSurface
+  memberName = deployAngle
+  minInputValue = -90
+  maxInputValue = 90
+}
+```
+
+## Custom Push Controller
+
+This controller is designed to be used by other mods, which push a value into the controller.  Other mods should set `CustomPushController.stagedValue` to change the value.
+
+```
+CUSTOMPUSHCONTROLLER
+{
+  name = customPush
+}
+```
+
+## Engine On Off Controller
+
+Returns either 0 or 1 depending on whether the engine is active.
+
+* `engineID`, for disambiguating between multiple engine modules
+* `responseRateUp`
+* `responseRateDown`
+
+```
+ENGINEONOFFCONTROLLER
+{
+  name = engineOn
+  responseRateUp = 1
+  responseRateDown = 1
+}
+```
+
+## Light Controller
+
+Returns the intensity value of a light.
+
+* `lightName` - the name of the light component to use.  If omitted, finds the first light on the part.
+
+```
+LIGHTCONTROLLER
+{
+  name = light
+  lightName = spotLight
+}
+```
+
+## Remap Controller
+
+Remaps the value of some other controller through a curve.
+
+* `sourceController` - the name of the controller to track
+* `responseRateUp`
+* `responseRateDown`
+
+```
+REMAPCONTROLLER
+{
+  name = remap
+  sourceController = throttle
+}
+```
+
+## Scalar Module Controller
+
+Pulls the value of any module implementing `IScalarModule`.  The stock list of modules are:
+
+| Module name | default ID |
+|-------------|------------|
+| ModuleAnimateGeneric | genericAnim |
+| ModuleAnimationSetter | animSetter |
+| ModuleColorChanger | colorChanger |
+| ModuleDeployablePart | deployablePart |
+| ModuleJettison | jettison |
+| ModuleLight | lightModule |
+| ModuleProceduralFairing | fairing |
+| ModuleServiceModule | serviceModule |
+
+Parameters:
+
+* `moduleID` - required.  Finds the module with `ScalarModuleID` equal to this value.  Note that this usually comes from the `moduleID` field in the cfg, but could also be set by code.
+
+```
+SCALARMODULECONTROLLER
+{
+  name = deploy
+  moduleID = genericAnim
+}
+```
+
+## Velocity Controller
+
+Returns the vessel's speed.
+
+* `mode` - 0 for surface speed, 1 for orbital speed
+
+```
+VELOCITYCONTROLLER
+{
+  name = speed
+  mode = 0
 }
 ```
