@@ -342,7 +342,7 @@ SCALARMODULECONTROLLER
 
 Returns the vessel's speed.
 
-* `mode` - 0 for surface speed, 1 for orbital speed
+* `mode` - 0 for surface speed, 1 for orbital speed, 2 for vertical speed
 
 ```
 VELOCITYCONTROLLER
